@@ -55,10 +55,13 @@ def _get_inventory_element(
         password=data.get("password"),
         platform=data.get("platform"),
         data=data.get("data"),
-        groups=data.get("groups"),  # this is a hack, we will convert it later to the correct type
         defaults=defaults,
         connection_options=_get_connection_options(data.get("connection_options", {})),
     )
+
+
+def _get_parent_groups(data: dict[str, Any], groups: Groups) -> ParentGroups:
+    return ParentGroups([groups[name] for name in data.get("groups") or []])
 
 
 class YAMLInventory:
@@ -109,10 +112,11 @@ class YAMLInventory:
             for n, g in groups_dict.items():
                 groups[n] = _get_inventory_element(Group, g, n, defaults)
 
-            for g in groups.values():
-                g.groups = ParentGroups([groups[g] for g in g.groups])
+            # Resolve parent names after all groups have been created.
+            for name, group_data in groups_dict.items():
+                groups[name].groups = _get_parent_groups(group_data, groups)
 
-        for h in hosts.values():
-            h.groups = ParentGroups([groups[g] for g in h.groups])
+        for name, host_data in hosts_dict.items():
+            hosts[name].groups = _get_parent_groups(host_data, groups)
 
         return Inventory(hosts=hosts, groups=groups, defaults=defaults)
