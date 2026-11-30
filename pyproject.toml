@@ -32,9 +32,7 @@ load_credentials = "nornir_utils.plugins.inventory.transform_functions:load_cred
 
 [dependency-groups]
 dev = [
-    # mypy is pinned because newer versions flag pre-existing typing issues
-    # in yaml_inventory.py that will be addressed separately
-    "mypy==1.0.1",
+    "mypy>=1.19",
     "ruff",
     "pytest",
     "nbval",
