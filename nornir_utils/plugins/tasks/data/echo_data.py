@@ -1,9 +1,11 @@
+from __future__ import annotations
+
 from typing import Any
 
 from nornir.core.task import Result, Task
 
 
-def echo_data(task: Task, **kwargs: Any) -> Result:
+def echo_data(task: Task, **kwargs: Any) -> Result[dict[str, Any]]:
     """Echo back the data passed to the task.
 
     This dummy task is useful in grouped tasks to debug the data passed to tasks.

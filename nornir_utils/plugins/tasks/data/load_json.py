@@ -1,9 +1,12 @@
+from __future__ import annotations
+
 import json
+from typing import Any
 
 from nornir.core.task import Result, Task
 
 
-def load_json(task: Task, file: str) -> Result:
+def load_json(task: Task, file: str) -> Result[Any]:
     """Load a json file.
 
     Arguments:
