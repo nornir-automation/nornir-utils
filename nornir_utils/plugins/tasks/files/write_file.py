@@ -1,3 +1,5 @@
+from __future__ import annotations
+
 import difflib
 import os
 
@@ -32,7 +34,7 @@ def write_file(
     content: str,
     append: bool = False,
     dry_run: bool | None = None,
-) -> Result:
+) -> Result[None]:
     """Write contents to a file (locally).
 
     Arguments:

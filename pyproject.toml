@@ -32,9 +32,14 @@ load_credentials = "nornir_utils.plugins.inventory.transform_functions:load_cred
 
 [dependency-groups]
 dev = [
-    # mypy is pinned because newer versions flag pre-existing typing issues
-    # in yaml_inventory.py that will be addressed separately
-    "mypy==1.0.1",
+    # Develop and type-check against nornir 3.7, whose task results are typed
+    # from the return annotation. The runtime dependency above keeps accepting
+    # older nornir releases.
+    "nornir>=3.7.0b1,<4",
+    # mypy 2.x supports type variable defaults (PEP 696), which nornir 3.7 uses
+    # to type task results
+    "mypy>=2,<3",
+    "typing-extensions>=4.6",
     "ruff",
     "pytest",
     "nbval",

@@ -1,8 +1,12 @@
+from __future__ import annotations
+
+from typing import Any
+
 import ruamel.yaml
 from nornir.core.task import Result, Task
 
 
-def load_yaml(task: Task, file: str) -> Result:
+def load_yaml(task: Task, file: str) -> Result[Any]:
     """Load a yaml file.
 
     Arguments:
