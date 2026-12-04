@@ -4,6 +4,9 @@ Releases prior to 0.3.0 are documented at https://github.com/nornir-automation/n
 
 ## Unreleased
 
+### Features
+* Add `atcp_ping`, the asynchronous counterpart of `tcp_ping`, to run with `nr.arun` or `task.arun` on nornir 3.7 or later. It tests the ports of a host concurrently, so a host takes at most `timeout` seconds whatever the number of ports. `tcp_ping` is unchanged.
+
 ### Typing
 * The tasks now declare the type of their result: `tcp_ping` returns `Result[dict[int, bool]]`, `echo_data` returns `Result[dict[str, Any]]`, `write_file` returns `Result[None]`, and `load_json` and `load_yaml` return `Result[Any]`. With nornir 3.7 or later, type checkers give the result of `nr.run(task=tcp_ping, ...)` the type `AggregatedResult[dict[int, bool]]`. Nothing changes at runtime, and nornir releases before 3.7 are still supported.
 
