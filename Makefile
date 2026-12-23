@@ -44,7 +44,7 @@ ruff:
 
 .PHONY: mypy
 mypy:
-	uv run mypy nornir_utils
+	uv run mypy nornir_utils tests/typing
 
 .PHONY: tests
 tests: format ruff mypy pytest

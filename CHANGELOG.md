@@ -2,6 +2,16 @@
 
 Releases prior to 0.3.0 are documented at https://github.com/nornir-automation/nornir-utils/releases
 
+## Unreleased
+
+### Typing
+* The tasks now declare the type of their result: `tcp_ping` returns `Result[dict[int, bool]]`, `echo_data` returns `Result[dict[str, Any]]`, `write_file` returns `Result[None]`, and `load_json` and `load_yaml` return `Result[Any]`. With nornir 3.7 or later, type checkers give the result of `nr.run(task=tcp_ping, ...)` the type `AggregatedResult[dict[int, bool]]`. Nothing changes at runtime, and nornir releases before 3.7 are still supported.
+
+### Tooling & CI
+* Develop and type-check against nornir 3.7.0b1
+* Upgrade mypy from 1.0.1 to 2.x, fix the type errors it reports in the YAML inventory, and run the linters job on Python 3.14 again
+* Check the result types of the tasks with mypy (`tests/typing/check_task_results.py`)
+
 ## v0.3.0
 
 > **Breaking:** the minimum supported Python version is now 3.10 (was 3.6).

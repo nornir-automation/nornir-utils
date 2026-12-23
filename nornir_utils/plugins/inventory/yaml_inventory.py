@@ -1,6 +1,6 @@
 import logging
 import pathlib
-from typing import Any
+from typing import Any, cast
 
 import ruamel.yaml
 from nornir.core.inventory import (
@@ -16,6 +16,12 @@ from nornir.core.inventory import (
 )
 
 logger = logging.getLogger(__name__)
+
+
+def _resolve_parent_groups(names: ParentGroups, groups: Groups) -> ParentGroups:
+    # _get_inventory_element stores the group names read from the YAML file in
+    # ``groups``; replace them with the Group objects they refer to.
+    return ParentGroups([groups[cast(str, name)] for name in names])
 
 
 def _get_connection_options(data: dict[str, Any]) -> dict[str, ConnectionOptions]:
@@ -110,9 +116,9 @@ class YAMLInventory:
                 groups[n] = _get_inventory_element(Group, g, n, defaults)
 
             for g in groups.values():
-                g.groups = ParentGroups([groups[g] for g in g.groups])
+                g.groups = _resolve_parent_groups(g.groups, groups)
 
         for h in hosts.values():
-            h.groups = ParentGroups([groups[g] for g in h.groups])
+            h.groups = _resolve_parent_groups(h.groups, groups)
 
         return Inventory(hosts=hosts, groups=groups, defaults=defaults)

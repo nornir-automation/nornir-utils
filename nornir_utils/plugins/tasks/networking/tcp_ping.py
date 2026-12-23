@@ -1,9 +1,13 @@
+from __future__ import annotations
+
 import socket
 
 from nornir.core.task import Result, Task
 
 
-def tcp_ping(task: Task, ports: list[int], timeout: int = 2, host: str | None = None) -> Result:
+def tcp_ping(
+    task: Task, ports: list[int], timeout: int = 2, host: str | None = None
+) -> Result[dict[int, bool]]:
     """Test connectivity to tcp ports by trying to establish a three way handshake.
 
     To be used for network discovery or testing.
@@ -31,7 +35,7 @@ def tcp_ping(task: Task, ports: list[int], timeout: int = 2, host: str | None = 
 
     host = host or task.host.hostname
 
-    result = {}
+    result: dict[int, bool] = {}
     for port in ports:
         s = socket.socket()
         s.settimeout(timeout)
