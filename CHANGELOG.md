@@ -4,10 +4,10 @@ Releases prior to 0.3.0 are documented at https://github.com/nornir-automation/n
 
 ## v0.4.0
 
-> **Breaking change** — nornir-utils 0.4.0 requires Python 3.11 or newer. **0.3.0 is the last release to support Python 3.10.**
+> **nornir-utils 0.4.0 is the last release to support Python 3.10.** Upgrade to Python 3.11 or later before installing the next release.
 
 ### Python support
-* Add support for Python 3.15. CI now tests Python 3.11 through 3.15.
+* Add support for Python 3.15. CI now tests Python 3.10 through 3.15.
 
 ### Features
 * On Nornir 3.7 or later, use `atcp_ping` with `nr.arun` or `task.arun` to check multiple TCP ports on a host concurrently. It accepts the same arguments and returns the same per-port results as `tcp_ping`, which is unchanged. [#91](https://github.com/nornir-automation/nornir-utils/pull/91)

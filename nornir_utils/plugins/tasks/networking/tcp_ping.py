@@ -62,9 +62,9 @@ def tcp_ping(
     return Result(host=task.host, result=result)
 
 
-async def _atcp_connect(host: str, port: int, connect_timeout: float) -> bool:
+async def _atcp_connect(host: str, port: int, timeout: float) -> bool:
     try:
-        _, writer = await asyncio.wait_for(asyncio.open_connection(host, port), connect_timeout)
+        _, writer = await asyncio.wait_for(asyncio.open_connection(host, port), timeout)
     except (OSError, asyncio.TimeoutError):
         return False
 
@@ -77,10 +77,7 @@ async def _atcp_connect(host: str, port: int, connect_timeout: float) -> bool:
 
 
 async def atcp_ping(
-    task: Task,
-    ports: list[int],
-    timeout: int = 2,  # noqa: ASYNC109 - Match tcp_ping's per-connection timeout.
-    host: str | None = None,
+    task: Task, ports: list[int], timeout: int = 2, host: str | None = None
 ) -> Result[dict[int, bool]]:
     """Test connectivity to tcp ports by trying to establish a three way handshake.
 

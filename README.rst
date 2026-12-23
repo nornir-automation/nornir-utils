@@ -14,7 +14,7 @@ Collection of simple plugins for `nornir <https://github.com/nornir-automation/n
 Installation
 ------------
 
-Python 3.11 through 3.15 are supported. Version 0.3.0 is the last release
+Python 3.10 through 3.15 are supported. Version 0.4.0 is the last release
 that supports Python 3.10.
 
 .. code::
