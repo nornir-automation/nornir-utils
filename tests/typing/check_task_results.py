@@ -13,7 +13,7 @@ from typing_extensions import assert_type
 
 from nornir_utils.plugins.tasks.data import echo_data, load_json, load_yaml
 from nornir_utils.plugins.tasks.files import write_file
-from nornir_utils.plugins.tasks.networking import tcp_ping
+from nornir_utils.plugins.tasks.networking import atcp_ping, tcp_ping
 
 if TYPE_CHECKING:
     from nornir.core import Nornir
@@ -37,5 +37,19 @@ def check_nornir_run(nr: Nornir) -> None:
 def check_task_run(task: Task) -> None:
     """Check the results of the tasks run as subtasks."""
     ping = task.run(task=tcp_ping, ports=[22])
+    assert_type(ping, MultiResult[dict[int, bool]])
+    assert_type(ping.result, dict[int, bool])
+
+
+async def check_nornir_arun(nr: Nornir) -> None:
+    """Check the results of the asynchronous tasks run across the inventory."""
+    ping = await nr.arun(task=atcp_ping, ports=[22, 443])
+    assert_type(ping, AggregatedResult[dict[int, bool]])
+    assert_type(ping["r1"].result, dict[int, bool])
+
+
+async def check_task_arun(task: Task) -> None:
+    """Check the results of the asynchronous tasks run as subtasks."""
+    ping = await task.arun(task=atcp_ping, ports=[22])
     assert_type(ping, MultiResult[dict[int, bool]])
     assert_type(ping.result, dict[int, bool])
