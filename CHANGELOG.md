@@ -2,18 +2,32 @@
 
 Releases prior to 0.3.0 are documented at https://github.com/nornir-automation/nornir-utils/releases
 
-## Unreleased
+## v0.4.0
+
+> **nornir-utils 0.4.0 is the last release to support Python 3.10.** Upgrade to Python 3.11 or later before installing the next release.
+
+### Python support
+* Add support for Python 3.15. CI now tests Python 3.10 through 3.15.
 
 ### Features
-* Add `atcp_ping`, the asynchronous counterpart of `tcp_ping`, to run with `nr.arun` or `task.arun` on nornir 3.7 or later. It tests the ports of a host concurrently, so a host takes at most `timeout` seconds whatever the number of ports. `tcp_ping` is unchanged.
+* On Nornir 3.7 or later, use `atcp_ping` with `nr.arun` or `task.arun` to check multiple TCP ports on a host concurrently. It accepts the same arguments and returns the same per-port results as `tcp_ping`, which is unchanged. [#91](https://github.com/nornir-automation/nornir-utils/pull/91)
 
 ### Typing
-* The tasks now declare the type of their result: `tcp_ping` returns `Result[dict[int, bool]]`, `echo_data` returns `Result[dict[str, Any]]`, `write_file` returns `Result[None]`, and `load_json` and `load_yaml` return `Result[Any]`. With nornir 3.7 or later, type checkers give the result of `nr.run(task=tcp_ping, ...)` the type `AggregatedResult[dict[int, bool]]`. Nothing changes at runtime, and nornir releases before 3.7 are still supported.
+With Nornir 3.7 or later, type checkers can infer task result types. For example, `nr.run(task=tcp_ping, ports=[22])` returns `AggregatedResult[dict[int, bool]]`. Existing tasks still work with earlier Nornir versions. [#90](https://github.com/nornir-automation/nornir-utils/pull/90)
+
+| Task | Return type |
+| --- | --- |
+| `tcp_ping`, `atcp_ping` | `Result[dict[int, bool]]` |
+| `echo_data` | `Result[dict[str, Any]]` |
+| `write_file` | `Result[None]` |
+| `load_json`, `load_yaml` | `Result[Any]` |
 
 ### Tooling & CI
-* Develop and type-check against nornir 3.7.0b1
-* Upgrade mypy from 1.0.1 to 2.x, fix the type errors it reports in the YAML inventory, and run the linters job on Python 3.14 again
-* Check the result types of the tasks with mypy (`tests/typing/check_task_results.py`)
+* Publish to PyPI with Trusted Publishing when a GitHub Release is published. Pushing a tag alone no longer uploads packages.
+* Check task result types with Nornir 3.7.0 and mypy 2.x, fix type errors in the YAML inventory, and run linters on Python 3.14.
+* Add unit tests for `echo_data`, `tcp_ping`, and `atcp_ping`. Enforce import ordering and docstring conventions with Ruff.
+
+[Full changelog](https://github.com/nornir-automation/nornir-utils/compare/v0.3.0...v0.4.0)
 
 ## v0.3.0
 

@@ -49,6 +49,12 @@ mypy:
 .PHONY: tests
 tests: format ruff mypy pytest
 
+.PHONY: wheel
+wheel:
+	uv build --force-pep517
+	uv run --no-project --isolated --with "dist/nornir_utils-$$(uv version --short)-py3-none-any.whl" \
+		python -I -c "from nornir_utils.plugins.tasks.networking import atcp_ping, tcp_ping"
+
 .PHONY:
 jupyter:
 	uv run jupyter notebook --no-browser

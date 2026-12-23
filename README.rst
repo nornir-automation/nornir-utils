@@ -14,6 +14,9 @@ Collection of simple plugins for `nornir <https://github.com/nornir-automation/n
 Installation
 ------------
 
+Python 3.10 through 3.15 are supported. Version 0.4.0 is the last release
+that supports Python 3.10.
+
 .. code::
 
     pip install nornir_utils
@@ -53,4 +56,5 @@ Files:
 
 Networking:
 
-* **tcp_ping** - Tests connection to a tcp port.
+* **tcp_ping** - Tests connectivity to TCP ports.
+* **atcp_ping** - Tests TCP ports concurrently with Nornir 3.7 or later.

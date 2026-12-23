@@ -1,6 +1,6 @@
 [project]
 name = "nornir-utils"
-version = "0.3.0"
+version = "0.4.0"
 description = "Collection of plugins and functions for nornir that don't require external dependencies"
 authors = [{ name = "David Barroso", email = "dbarrosop@dravetech.com" }]
 license = "Apache-2.0"
@@ -13,6 +13,7 @@ classifiers = [
     "Programming Language :: Python :: 3.12",
     "Programming Language :: Python :: 3.13",
     "Programming Language :: Python :: 3.14",
+    "Programming Language :: Python :: 3.15",
 ]
 dependencies = [
     # allow-prereleases carried over from Poetry: the >=3.0.0a0 floor opts nornir
@@ -35,7 +36,7 @@ dev = [
     # Develop and type-check against nornir 3.7, whose task results are typed
     # from the return annotation. The runtime dependency above keeps accepting
     # older nornir releases.
-    "nornir>=3.7.0b1,<4",
+    "nornir>=3.7.0,<4",
     # mypy 2.x supports type variable defaults (PEP 696), which nornir 3.7 uses
     # to type task results
     "mypy>=2,<3",
