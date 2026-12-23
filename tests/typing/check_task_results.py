@@ -6,10 +6,9 @@ check if a task's return annotation stops giving the expected result type.
 
 from __future__ import annotations
 
-from typing import TYPE_CHECKING, Any
+from typing import TYPE_CHECKING, Any, assert_type
 
 from nornir.core.task import AggregatedResult, MultiResult
-from typing_extensions import assert_type
 
 from nornir_utils.plugins.tasks.data import echo_data, load_json, load_yaml
 from nornir_utils.plugins.tasks.files import write_file
